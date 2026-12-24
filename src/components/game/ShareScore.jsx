@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { scoreImage } from "@/lib/game/scoreImage";
 import Button from "@/components/ui/Button";
 
 export const repository="https://github.com/YashVishnoi47/Cold-Feet";
@@ -11,67 +12,63 @@ export function GitHubLink(){
   </a>;
 }
 
-function shareUrl(){
-  const {origin,protocol,hostname,pathname}=window.location;
-  const local=/^(localhost|127\.|192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.|\[|.*\.local$)/i;
-  return protocol==="https:" && !local.test(hostname)?origin+pathname:repository;
-}
-
-export default function ShareScore({score,best=false}){
-  const dialog=useRef(null), field=useRef(null);
-  const [url,setUrl]=useState(repository);
-  const [native,setNative]=useState(false);
+export default function ShareScore({score,best=false,variant}){
+  const dialog=useRef(null);
+  const [open,setOpen]=useState(false);
+  const [image,setImage]=useState(null);
   const [message,setMessage]=useState("");
   const label=best?"Share personal best":"Share score";
-  const points=score+(score===1?" point":" points");
-  const text=(best?"My personal best in Cold Feet is "+points:"I scored "+points+" in Cold Feet")+"! Can you beat it? ⛄";
-  const full=text+"\n"+url;
 
-  function open(){
-    setUrl(shareUrl());
-    setNative(typeof navigator.share==="function");
+  // Prepare the file before the next tap so sharing retains user activation.
+  useEffect(()=>{
+    if(!open) return;
+    let cancelled=false,url;
+    scoreImage(score,best,variant).then(file=>{
+      if(cancelled) return;
+      url=URL.createObjectURL(file);
+      const native=!!navigator.share && !!navigator.canShare?.({files:[file]});
+      setImage({file,url,native});
+    }).catch(()=>{
+      if(!cancelled) setMessage("Couldn’t create the image. Close and try again.");
+    });
+    return ()=>{
+      cancelled=true;
+      if(url) URL.revokeObjectURL(url);
+    };
+  },[open,score,best,variant]);
+
+  function show(){
     setMessage("");
+    setOpen(true);
     dialog.current.showModal();
   }
 
   async function share(){
     try{
-      await navigator.share({title:"Cold Feet",text,url});
-      dialog.current.close();
+      await navigator.share({files:[image.file]});
+      dialog.current?.close();
     }catch(error){
-      if(error.name!=="AbortError") setMessage("Try WhatsApp or copy the score below.");
-    }
-  }
-
-  async function copy(){
-    try{
-      await navigator.clipboard.writeText(full);
-      setMessage("Score copied!");
-    }catch{
-      field.current.focus();
-      field.current.select();
-      setMessage("Use your device’s Copy command on the selected text.");
+      if(error.name!=="AbortError") setMessage("Download the PNG and attach it in your app.");
     }
   }
 
   return <>
-    <Button className={best?"shareBest":"return"} variant={best?"secondary":"outline"} aria-label={label} title={label} onClick={open}>
+    <Button className={best?"shareBest":"return"} variant={best?"secondary":"outline"} aria-label={label} title={label} onClick={show}>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/>
       </svg>
       {!best&&"Share"}
     </Button>
-    <dialog ref={dialog} className="guide shareDialog" aria-label={label} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
+    <dialog ref={dialog} onClose={()=>{setOpen(false);setImage(null)}} className="guide shareDialog" aria-label={label} onClick={e=>{if(e.target===dialog.current) dialog.current.close()}}>
       <div>
         <button className="closeShare" aria-label="Close sharing" onClick={()=>dialog.current.close()}>×</button>
         <h2>{label}</h2>
-        <textarea ref={field} aria-label="Score message" readOnly value={full} onFocus={e=>e.target.select()}/>
-        <div className="shareActions">
-          <a href={"https://wa.me/?text="+encodeURIComponent(full)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <button onClick={copy}>Copy score</button>
-          {native&&<button onClick={share}>More apps…</button>}
-        </div>
-        <output aria-live="polite">{message}</output>
+        {image?<img className="scorePreview" src={image.url} alt={"Cold Feet "+(best?"personal best":"score")+" of "+score+" points"}/>:!message&&<p role="status">Creating image…</p>}
+        {image&&<div className="shareActions">
+          {image.native&&<button onClick={share}>Share image</button>}
+          <a download={image.file.name} href={image.url}>Download PNG</a>
+        </div>}
+        <output aria-live="polite">{message||(image&&!image.native?"Attach the downloaded image to your post or message.":"")}</output>
       </div>
     </dialog>
   </>;

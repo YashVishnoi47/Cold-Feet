@@ -24,20 +24,15 @@ header,.thumbs {
 .guide.shareDialog h2 {font-size:clamp(22px,6.6vw,34px);padding-right:35px}
 .shareDialog .closeShare {font-size:27px;border-radius:50%}
 .shareDialog .closeShare:focus-visible {outline:2px solid var(--pine);outline-offset:-6px}
-.shareDialog textarea {
-  width:100%;height:124px;display:block;margin:18px auto 12px;padding:12px;
-  border:1px solid #a6cacc;background:#fff;border-radius:10px;resize:none;
-  user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:pan-y;
-  font:600 16px/1.25 Barlow,sans-serif;
-}
+.scorePreview {display:block;width:min(100%,49dvh);aspect-ratio:1;margin:16px auto;border-radius:10px;-webkit-touch-callout:default}
 .shareActions {display:flex;gap:8px;flex-wrap:wrap}
 .shareActions button,.shareActions a {
   position:static;display:flex;align-items:center;justify-content:center;
-  width:auto;height:44px;flex:1 0 95px;font-size:16px;border-radius:9px;
+  width:auto;height:44px;flex:1 0 95px;font-size:15px;border-radius:9px;text-decoration:none;
   background:var(--pine);color:white;pointer-events:auto;
 }
 .shareActions button {background:var(--ink)}
-.shareDialog output:not(:empty) {display:block;margin-top:10px;color:var(--pine)}
+.shareDialog output:not(:empty) {display:block;font-size:14px;line-height:1.25;margin-top:10px;color:var(--pine)}
 .utilities>.raised[aria-pressed=false] {color:#d4e2ec}
 .utilities .raised[aria-label="Pause"] {--surface:#174d42ed}
 .utilities .raised[aria-label="How to play"] {margin-right:5px}
@@ -174,7 +169,7 @@ header,.thumbs {
   .lobbyHeader .utilities svg {width:18px}
 }
 @media(max-height:420px){
-  .shareDialog textarea {margin:14px auto 8px;height:94px}
+  .scorePreview {width:42dvh;margin:8px auto}
   .shareDialog h2 {font-size:26px}
 }
 @media(max-height:500px) and (orientation:landscape){

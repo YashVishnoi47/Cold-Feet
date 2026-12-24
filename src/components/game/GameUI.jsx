@@ -187,7 +187,7 @@ export default function GameUI({ui,act}){
           <b key={Math.floor(ui.score/100)} className={ui.score>=100?"pulse":""}>{String(ui.score).padStart(5,"0")}</b>
         </div>}
         <div className="best" aria-label={"Personal best "+ui.best}><Icon name="trophy"/><div><small>Personal best</small><b>{String(ui.best).padStart(5,"0")}</b></div></div>
-        {menu&&<ShareScore best score={ui.best}/>}
+        {menu&&<ShareScore variant={ui.variant} best score={ui.best}/>}
       </div>
       {!menu&&<div className="pace">
         <i className="rank" aria-label={"Level "+(ui.level+1)}>{ui.level+1}</i><strong>{levels[ui.level]}</strong><span>{ui.speed}×</span>
@@ -218,7 +218,7 @@ export default function GameUI({ui,act}){
         {over && <Picker ui={ui} act={act}/>}
         {start}
         <div className="resultActions">
-          {over&&<ShareScore score={ui.score}/>}
+          {over&&<ShareScore variant={ui.variant} score={ui.score}/>}
           <Button variant="outline" className="return" onClick={()=>act("lobby")}><Icon name="back"/>Lobby</Button>
         </div>
       </section>

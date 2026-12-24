@@ -13,7 +13,7 @@ Cold Feet is an open-source Christmas endless runner inspired by Chrome Dino. Pi
 
 ## Features
 
-- **Score sharing.** Share your personal best from the lobby or your latest score from Game Over. Send it through WhatsApp, copy it, or open the device share sheet where supported.
+- **Score sharing.** Share your personal best from the lobby or your latest score from Game Over. Share a 1080 × 1080 PNG through the device share sheet where supported, or download the image to attach to a post or message.
 
 - **Christmas flybys.** Watch for a waving Santa, a sleigh full of gifts and three galloping reindeer. Your snowman waves back while running. The team stays above the obstacle lane.
 
@@ -77,7 +77,7 @@ src/
     page.js                 Game entry point
   components/game/
     ColdFeetGame.jsx       Canvas lifecycle, input and frame loop
-    ShareScore.jsx          Score sharing and clipboard fallback
+    ShareScore.jsx          Score image preview, sharing and download
     GameUI.jsx              Logo, picker, HUD and menus
   lib/game/
     constants.js            Physics, palettes, outfits and dimensions
