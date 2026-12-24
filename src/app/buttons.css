@@ -1,0 +1,137 @@
+/* Only the raised face responds to pressure. Contents stay anchored. */
+button.raised {
+  position:relative;
+  isolation:isolate;
+  border-radius:11px;
+  color:#f8fffc;
+  --surface:#112e33ed;
+  --rim:#e3fff759;
+  --edge:inset 0 0 transparent;
+}
+.raised::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:0;
+  z-index:-1;
+  border-radius:inherit;
+  background:linear-gradient(to bottom,#ffffff20,transparent 55%),var(--surface);
+  box-shadow:var(--edge),inset 0 0 0 1px var(--rim),inset 0 2px 0 1px #ffffff18,
+    inset 0 4px 6px #ffffff09,inset 0 -3px 4px #00151844,0 2px 3px #00111b50,0 6px 12px -4px #0b213e50;
+  transition:scale .15s var(--out), filter .18s var(--out),box-shadow .18s var(--out);
+}
+.raised.face-ghost { --surface:transparent }
+.face-ghost::before {background:var(--surface);box-shadow:none}
+button.face-outline { color:var(--pine); --surface:#f3fffc }
+.face-outline::before {box-shadow:inset 0 0 0 1px #23685459,inset 0 2px 1px white,0 2px 3px #19424918}
+.raised[aria-expanded=true] {--surface:var(--pine);--rim:#a2e4ce}
+.raised:disabled,.iceButton:disabled {opacity:.5;pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+  .raised:hover::before { filter:brightness(1.24);--rim:#cef8e7cb }
+  .face-ghost:hover::before { box-shadow:inset 0 0 0 30px #ffffff16 }
+  .face-outline:hover::before {background:#d4f4e7}
+}
+.raised:active::before {scale:.985;filter:brightness(.88)}
+button.raised:focus-visible,button.iceButton:focus-visible {
+  outline:2px solid white;outline-offset:2px;box-shadow:0 0 0 5px #135b4e;
+}
+
+/* Cranberry ice, with the supplied crystal veins and grain. */
+button.iceButton {
+  position:relative;
+  isolation:isolate;
+  color:#fffaf5;
+  text-shadow:0 2px 2px #520f25a3;
+  border-radius:14px;
+  --ice-x:50%;
+  --ice-y:50%;
+}
+.iceFace,.iceFace::before,.iceFace svg,.iceSheen {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  width:100%;
+  height:100%;
+}
+.iceFace {
+  z-index:-1;
+  overflow:hidden;
+  border-radius:inherit;
+  background:
+    linear-gradient(118deg,transparent 22%,#ffffff2f 22.4%,transparent 36%),
+    linear-gradient(62deg,transparent 58%,#ffffff16 58.4%,transparent 72%),
+    linear-gradient(165deg,#cf5860,#aa3244 53%,#812438);
+  box-shadow:inset 0 0 0 1.5px #fff9ebd6,inset 0 3px 1px #ffffff66,inset 0 -7px 12px #610a215e,
+    0 3px 0 #6e2333,0 7px 15px #38122b42;
+  transition:scale .15s var(--out),box-shadow .26s var(--out);
+}
+.iceFace::before {
+  content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity:.075;
+}
+.iceFace svg {
+  stroke:white;fill:none;opacity:.39;stroke-width:1.1;transition:opacity .3s;
+}
+.icePatch {
+  position:absolute;
+  left:-90px;top:-90px;
+  width:180px;height:180px;
+  translate:var(--ice-x) var(--ice-y);
+  background:radial-gradient(circle,#fff6,#d5fcff42 48%,#fff9 54%,transparent 57%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image:radial-gradient(circle closest-side,black 53%,transparent);
+  opacity:0;scale:.35;
+  transition:translate .16s var(--out),opacity .55s var(--out),scale .7s var(--out);
+}
+.iceSheen {
+  background:linear-gradient(112deg,transparent 27%,#fff5 45%,transparent 60%);
+  transform:translateX(-105%);
+}
+.iceStars {
+  position:absolute;top:9%;left:11%;font:normal 16px/1 Arial;
+  color:white;text-shadow:0 0 7px white;opacity:.82;
+}
+.iceStars::after {content:"✦";position:absolute;left:-.55em;top:1.3em;font-size:.6em}
+.iceButton:is(:focus-visible,:active) .icePatch {opacity:.67;scale:1}
+.iceButton:active .iceFace {scale:.98}
+@media(hover:hover) and (pointer:fine){
+  .iceButton:hover .icePatch {opacity:.52;scale:1}
+  .iceButton:hover .iceFace svg {opacity:.84}
+  .iceButton:hover .iceStars {animation:glint 1.25s ease-in-out infinite}
+  .iceButton:hover .iceSheen {animation:sheen .8s var(--out)}
+  .iceButton:hover .iceFace {
+    box-shadow:inset 0 0 0 2px white,inset 0 0 16px #d5f9ff91,0 3px 0 #6e2333,0 0 20px #d4ffff99;
+  }
+}
+@keyframes glint {50% {opacity:.4;scale:.7;rotate:35deg}}
+@keyframes sheen {to {transform:translateX(110%)}}
+.iceImpact {position:fixed;z-index:30;pointer-events:none}
+.iceImpact canvas {position:absolute;z-index:2}
+.iceShard {
+  position:absolute;inset:0;
+  opacity:0;
+  border-radius:inherit;
+  background:
+    linear-gradient(var(--cut),transparent 38%,#ffddd2a8 39%,transparent 46%),
+    linear-gradient(var(--cut),#7b142d,#dc5562 47%,#a22640 48%,#70152d);
+  box-shadow:inset 0 2px #ffd3c7,inset 0 -3px #761329;
+}
+.iceImpact svg {
+  width:100%;height:100%;border-radius:inherit;
+  background:
+    radial-gradient(circle at var(--impact),#ffe1db,#ed6875a6 16%,transparent 46%),
+    linear-gradient(165deg,#cf5860e6,#aa3244e6 53%,#812438e6);
+  stroke:#ffdfd6;stroke-width:1.65;fill:none;
+  filter:drop-shadow(0 1px 1px #65152a);
+  animation:fracture .135s var(--out) forwards,heal .085s .15s var(--out) forwards;
+}
+@keyframes fracture {
+  from {clip-path:circle(0 at var(--impact))}
+  to {clip-path:circle(var(--reach) at var(--impact))}
+}
+@keyframes heal {to {opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .raised::before,.iceFace,.iceFace svg,.iceFace i,.iceImpact svg {animation:none!important;transition:none!important}
+  .iceButton:active .iceFace,.raised:active::before {scale:1}
+  .iceImpact svg {opacity:.38}
+}

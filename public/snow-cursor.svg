@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <path d="M2 2L8 26L13 19L19 29L24 26L18 16L27 15Z" fill="#bdefff" stroke="#12527f" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M4 5L9 20L12 15L19 14Z" fill="white"/>
+  <g stroke="#17689b" stroke-width="4" stroke-linecap="round">
+    <path id="flake" d="M23 2V16M17 5L29 13M17 13L29 5"/>
+  </g>
+  <use href="#flake" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg>
