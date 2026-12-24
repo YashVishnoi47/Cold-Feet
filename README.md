@@ -1,5 +1,7 @@
 # Cold Feet
 
+[Play Cold Feet](https://coldfeet.yashvishnoi.me/)
+
 **Five snowmen, one endless trail. How far can you run under the northern lights?**
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-111827)

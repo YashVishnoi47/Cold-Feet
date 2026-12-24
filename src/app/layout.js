@@ -11,7 +11,7 @@ const image = {
 };
 
 export const metadata = {
-  metadataBase: new URL(process.env.SITE_URL || "https://cold-feet-iota.vercel.app"),
+  metadataBase: new URL(process.env.SITE_URL || "https://coldfeet.yashvishnoi.me"),
   title,
   description,
   applicationName: "Cold Feet",
